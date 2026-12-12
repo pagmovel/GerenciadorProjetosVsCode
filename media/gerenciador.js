@@ -70,6 +70,12 @@
 			desenhar();
 		}
 	});
+	const botaoNovo = document.createElement('button');
+	botaoNovo.id = 'novo-projeto';
+	botaoNovo.textContent = 'Novo projeto…';
+	botaoNovo.addEventListener('click', () => vscode.postMessage({ tipo: 'novoProjeto' }));
+	document.querySelector('header').append(botaoNovo);
+
 	busca.addEventListener('input', desenhar);
 	busca.focus();
 	vscode.postMessage({ tipo: 'pronto' });

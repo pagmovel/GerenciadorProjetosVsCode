@@ -5,6 +5,7 @@ import { abrirProjeto } from './abrirProjeto';
 interface ItemLista extends vscode.QuickPickItem {
 	projeto?: Projeto;
 	gerenciar?: true;
+	novoProjeto?: true;
 }
 
 const botaoNestaJanela: vscode.QuickInputButton = { iconPath: new vscode.ThemeIcon('arrow-swap'), tooltip: 'Abrir nesta janela' };
@@ -41,6 +42,7 @@ export function abrirLista(): void {
 			projeto,
 		})),
 		{ label: '', kind: vscode.QuickPickItemKind.Separator },
+		{ label: '$(new-folder) Novo projeto…', alwaysShow: true, novoProjeto: true },
 		{ label: '$(list-unordered) Gerenciar projetos…', alwaysShow: true, gerenciar: true },
 	];
 
@@ -62,11 +64,13 @@ export function abrirSelecionadoNestaJanela(): void {
 }
 
 function escolher(item: ItemLista | undefined, novaJanela: boolean): void {
-	if (!item || (!item.projeto && !item.gerenciar)) {
+	if (!item || (!item.projeto && !item.gerenciar && !item.novoProjeto)) {
 		return;
 	}
 	listaAberta?.hide();
-	if (item.gerenciar) {
+	if (item.novoProjeto) {
+		vscode.commands.executeCommand('projetos.novoProjeto');
+	} else if (item.gerenciar) {
 		vscode.commands.executeCommand('projetos.gerenciar');
 	} else if (item.projeto) {
 		abrirProjeto(item.projeto, novaJanela);

@@ -10,7 +10,8 @@ import { caminhoLegivel } from './listaRapida';
 type MensagemDaPagina =
 	| { tipo: 'pronto' }
 	| { tipo: 'abrir'; uri: string; novaJanela: boolean }
-	| { tipo: 'remover'; uri: string };
+	| { tipo: 'remover'; uri: string }
+	| { tipo: 'novoProjeto' };
 
 let painelAberto: vscode.WebviewPanel | undefined;
 
@@ -54,6 +55,10 @@ export function abrirGerenciador(extensaoUri: vscode.Uri): void {
 		// Só age sobre projetos que estão na lista: a página não decide URIs arbitrárias.
 		const projeto = projetos.find(p => p.uri === (mensagem as { uri?: unknown })?.uri);
 		if (!projeto) {
+			return;
+		}
+		if (mensagem.tipo === 'novoProjeto') {
+			vscode.commands.executeCommand('projetos.novoProjeto');
 			return;
 		}
 		if (mensagem.tipo === 'abrir') {

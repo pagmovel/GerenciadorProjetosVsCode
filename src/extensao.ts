@@ -21,10 +21,25 @@ export function activate(contexto: vscode.ExtensionContext): void {
 		vscode.commands.registerCommand('projetos.abrirLista', abrirLista),
 		vscode.commands.registerCommand('projetos.abrirNestaJanela', abrirSelecionadoNestaJanela),
 		vscode.commands.registerCommand('projetos.gerenciar', () => abrirGerenciador(contexto.extensionUri)),
+		vscode.commands.registerCommand('projetos.novoProjeto', novoProjeto),
 	);
 }
 
 export function deactivate(): void {}
+
+async function novoProjeto(): Promise<void> {
+	const pasta = await vscode.window.showOpenDialog({
+		canSelectFiles: false,
+		canSelectFolders: true,
+		canSelectMany: false,
+		openLabel: 'Selecionar pasta do novo projeto',
+		title: 'Novo projeto',
+	});
+	if (!pasta || pasta.length === 0) {
+		return;
+	}
+	await vscode.commands.executeCommand('vscode.openFolder', pasta[0], { forceNewWindow: true });
+}
 
 function registrarProjetoAtual(): void {
 	const arquivoWorkspace = vscode.workspace.workspaceFile;
