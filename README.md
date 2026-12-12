@@ -8,8 +8,9 @@ Estado: em desenvolvimento. Ver [PLANO.md](PLANO.md).
 
 ## Compatibilidade
 
-- `engines.vscode`: `^1.107.0`, a versão base do Antigravity IDE 2.10.0 (lida no `product.json` do snap em 2026-12-12). O VS Code desta máquina está na 1.149.0.
-- O Antigravity instala extensões pelo Open VSX.
+* `engines.vscode`: `^1.107.0`, a versão base do Antigravity IDE 2.10.0 (lida no `product.json` do snap em 2026-12-12). O VS Code desta máquina está na 1.149.0.
+
+* O Antigravity instala extensões pelo Open VSX.
 
 ## Desenvolvimento
 
@@ -43,6 +44,8 @@ npm run empacotar    # gera projetos-recentes-<versão>.vsix
    code --install-extension projetos-recentes-0.0.1.vsix
    ```
 
+   Se aparecer `Failed Installing Extensions` com `code: 'Extract'`, o `.vsix` não existe no caminho dado: rode o passo 1 ou corrija o caminho.
+
 3. Recarregar as janelas já abertas: `Ctrl+Shift+P` › **"Developer: Reload Window"**. O botão **"Projetos"** aparece na barra de status, à esquerda.
 
 Para atualizar, gere o pacote de novo e repita o passo 2 (instalar por cima substitui a versão anterior).
@@ -58,11 +61,11 @@ A lista de projetos (`~/.config/projetos-vscode/projetos.json`) não é apagada 
 
 ## Inventário de ferramentas usadas no desenvolvimento
 
-| Tipo | Nome | Uso |
-|---|---|---|
-| Plugin Claude Code | `ponytail` | Modo de trabalho (mudança mínima) |
+| Tipo               | Nome           | Uso                                              |
+| ------------------ | -------------- | ------------------------------------------------ |
+| Plugin Claude Code | `ponytail`     | Modo de trabalho (mudança mínima)                |
 | Plugin Claude Code | `context-mode` | Economia de tokens (ligado em `/srv/conteiners`) |
-| Agente | `web-fetch` | Consulta à documentação da API do VS Code |
-| MCP | — | Nenhum |
+| Agente             | `web-fetch`    | Consulta à documentação da API do VS Code        |
+| MCP                | —              | Nenhum                                           |
 
 Dependências de desenvolvimento (npm): `typescript`, `@types/vscode` (~1.107.0), `@types/node`, `@vscode/vsce`. Sem dependências de execução.
