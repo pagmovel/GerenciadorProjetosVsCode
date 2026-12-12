@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-blue" alt="Licença MIT" />
-  <img src="https://img.shields.io/badge/Node-22.13%2B-green" alt="Node 22.13+" />
-  <img src="https://img.shields.io/badge/React-19-61dafb" alt="React 19" />
-  <img src="https://img.shields.io/badge/Pix-00C4CC" alt="Pix" />
-  <img src="https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red" alt="Open Source" />
+  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-green" alt="Licença MIT" />
+  <img src="https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22.13+" />
+  <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.6" />
+  <img src="https://img.shields.io/badge/VS%20Code-%5E1.107.0-007ACC?logo=visualstudiocode&logoColor=white" alt="VS Code ^1.107.0" />
+  <img src="https://img.shields.io/badge/Antigravity-IDE-orange" alt="Antigravity IDE" />
 </p>
 
 # Projetos — extensão para VS Code e Antigravity
