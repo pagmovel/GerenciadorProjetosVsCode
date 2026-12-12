@@ -1,0 +1,34 @@
+{
+  "name": "projetos-recentes",
+  "displayName": "Projetos",
+  "description": "Lista dos projetos abertos recentemente (pastas e workspaces, locais ou remotos), compartilhada entre VS Code e Antigravity.",
+  "version": "0.0.1",
+  "publisher": "marcos-ronaldo",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/src/extensao.js",
+  "scripts": {
+    "compilar": "tsc -p .",
+    "observar": "tsc -p . --watch",
+    "testar": "tsc -p . && node --test out/tests/",
+    "empacotar": "tsc -p . && vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.107.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}

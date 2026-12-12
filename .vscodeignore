@@ -1,0 +1,12 @@
+.claude/**
+src/**
+tests/**
+out/tests/**
+tmp/**
+node_modules/**
+**/*.map
+**/*.ts
+tsconfig.json
+PLANO.md
+CLAUDE.md
+.gitignore
