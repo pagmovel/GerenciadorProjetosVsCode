@@ -6,6 +6,10 @@
   "publisher": "marcos-ronaldo",
   "license": "UNLICENSED",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pagmovel/GerenciadorProjetosVsCode.git"
+  },
   "engines": {
     "vscode": "^1.107.0"
   },
@@ -19,6 +23,46 @@
     "onStartupFinished"
   ],
   "main": "./out/src/extensao.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "projetos.abrirLista",
+        "title": "Abrir lista de projetos recentes",
+        "category": "Projetos"
+      },
+      {
+        "command": "projetos.gerenciar",
+        "title": "Gerenciar projetos",
+        "category": "Projetos"
+      },
+      {
+        "command": "projetos.abrirNestaJanela",
+        "title": "Abrir projeto selecionado nesta janela",
+        "category": "Projetos"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "projetos.abrirNestaJanela",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "projetos.abrirLista",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "projetos.abrirNestaJanela",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "projetos.listaAberta"
+      }
+    ]
+  },
   "scripts": {
     "compilar": "tsc -p .",
     "observar": "tsc -p . --watch",

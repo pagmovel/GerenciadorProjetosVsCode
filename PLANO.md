@@ -59,10 +59,10 @@ tests/armazenamento.test.ts
 
 | Tarefa | Estado |
 |---|---|
-| 3.1 Botão "$(folder-library) Projetos" na barra de status e atalho `Ctrl+Alt+P` (`Cmd+Alt+P` no Mac) | pendente |
-| 3.2 QuickPick com os 10 recentes (detalhe mostra o caminho ou o host remoto), separador e "Gerenciar projetos…" | pendente |
-| 3.3 Dois botões por item (`buttons`): `$(arrow-swap)` "Abrir nesta janela" e `$(empty-window)` "Abrir em nova janela", tratados em `onDidTriggerItemButton`. Enter/clique no nome → nova janela. Os botões não aparecem no separador nem em "Gerenciar projetos…" | pendente |
-| 3.4 Ctrl+Enter: `setContext('projetos.listaAberta', true)` enquanto aberta; atalho `ctrl+enter` com `when: projetos.listaAberta` abre `activeItems[0]` na mesma janela. `[A VERIFICAR]` se o atalho da extensão vence o Ctrl+Enter nativo do QuickPick | pendente |
+| 3.1 Botão "$(folder-library) Projetos" na barra de status e atalho `Ctrl+Alt+P` (`Cmd+Alt+P` no Mac) | concluída (falta testar no editor) |
+| 3.2 QuickPick com os 10 recentes (detalhe mostra o caminho ou o host remoto), separador e "Gerenciar projetos…" | concluída (falta testar no editor) |
+| 3.3 Dois botões por item (`buttons`): `$(arrow-swap)` "Abrir nesta janela" e `$(empty-window)` "Abrir em nova janela", tratados em `onDidTriggerItemButton`. Enter/clique no nome → nova janela. Os botões não aparecem no separador nem em "Gerenciar projetos…" | concluída (falta testar no editor) |
+| 3.4 Ctrl+Enter: `setContext('projetos.listaAberta', true)` enquanto aberta; atalho `ctrl+enter` com `when: projetos.listaAberta` abre `activeItems[0]` na mesma janela. `[A VERIFICAR]` se o atalho da extensão vence o Ctrl+Enter nativo do QuickPick | concluída (falta testar no editor) |
 
 ## Fase 4 — Gerenciador
 
