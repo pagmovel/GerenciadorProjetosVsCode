@@ -52,13 +52,13 @@ export function abrirGerenciador(extensaoUri: vscode.Uri): void {
 			enviarLista();
 			return;
 		}
+		if (mensagem?.tipo === 'novoProjeto') {
+			vscode.commands.executeCommand('projetos.novoProjeto');
+			return;
+		}
 		// Só age sobre projetos que estão na lista: a página não decide URIs arbitrárias.
 		const projeto = projetos.find(p => p.uri === (mensagem as { uri?: unknown })?.uri);
 		if (!projeto) {
-			return;
-		}
-		if (mensagem.tipo === 'novoProjeto') {
-			vscode.commands.executeCommand('projetos.novoProjeto');
 			return;
 		}
 		if (mensagem.tipo === 'abrir') {
