@@ -73,6 +73,4 @@ Baixe o `.vsix` pronto na página de releases do GitHub:
 
 Escolha o arquivo `projetos-recentes-<versão>.vsix` da release mais recente e siga o passo 2 da seção [Instalação](#instalação) acima para instalar no VS Code ou no Antigravity.
 
-
-
 Dependências de desenvolvimento (npm): `typescript`, `@types/vscode` (~1.107.0), `@types/node`, `@vscode/vsce`. Sem dependências de execução.
