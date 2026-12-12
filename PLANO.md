@@ -78,7 +78,7 @@ tests/armazenamento.test.ts
 
 | Tarefa | Estado |
 |---|---|
-| 5.1 `npx vsce package` gera o `.vsix` | pendente |
+| 5.1 `npx vsce package` gera o `.vsix` | concluída |
 | 5.2 Instalar no VS Code e testar: registro automático, lista, Enter, Ctrl+Enter, os 2 ícones da linha, gerenciador (clique e Ctrl+clique), remover | pendente |
 | 5.3 Instalar no Antigravity e repetir a 5.2. Conferir que a lista é a mesma nos dois | pendente |
 | 5.4 Testar uma janela remota (SSH ou contêiner): registra e reabre | pendente |

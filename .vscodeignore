@@ -10,3 +10,4 @@ tsconfig.json
 PLANO.md
 CLAUDE.md
 .gitignore
+*.code-workspace

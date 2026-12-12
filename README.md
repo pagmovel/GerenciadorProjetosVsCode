@@ -1,10 +1,16 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-blue" alt="Licença MIT" />
+  <img src="https://img.shields.io/badge/Node-22.13%2B-green" alt="Node 22.13+" />
+  <img src="https://img.shields.io/badge/React-19-61dafb" alt="React 19" />
+  <img src="https://img.shields.io/badge/Pix-00C4CC" alt="Pix" />
+  <img src="https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red" alt="Open Source" />
+</p>
+
 # Projetos — extensão para VS Code e Antigravity
 
 Registra sozinha cada projeto aberto (pasta ou `.code-workspace`, local ou remoto) e mostra os 10 mais recentes num botão **"Projetos"** da barra de status (atalho `Ctrl+Alt+P`). Cada projeto da lista tem dois ícones: abrir nesta janela ou abrir em nova janela. O último item, "Gerenciar projetos…", abre a lista completa.
 
 A lista é um arquivo só (`~/.config/projetos-vscode/projetos.json`), lido pelo VS Code e pelo Antigravity.
-
-Estado: em desenvolvimento. Ver [PLANO.md](PLANO.md).
 
 ## Compatibilidade
 
@@ -67,13 +73,6 @@ Baixe o `.vsix` pronto na página de releases do GitHub:
 
 Escolha o arquivo `projetos-recentes-<versão>.vsix` da release mais recente e siga o passo 2 da seção [Instalação](#instalação) acima para instalar no VS Code ou no Antigravity.
 
-## Inventário de ferramentas usadas no desenvolvimento
 
-| Tipo               | Nome           | Uso                                              |
-| ------------------ | -------------- | ------------------------------------------------ |
-| Plugin Claude Code | `ponytail`     | Modo de trabalho (mudança mínima)                |
-| Plugin Claude Code | `context-mode` | Economia de tokens (ligado em `/srv/conteiners`) |
-| Agente             | `web-fetch`    | Consulta à documentação da API do VS Code        |
-| MCP                | —              | Nenhum                                           |
 
 Dependências de desenvolvimento (npm): `typescript`, `@types/vscode` (~1.107.0), `@types/node`, `@vscode/vsce`. Sem dependências de execução.

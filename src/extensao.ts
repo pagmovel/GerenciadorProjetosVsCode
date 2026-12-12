@@ -9,7 +9,7 @@ import { abrirGerenciador } from './gerenciador';
 export function activate(contexto: vscode.ExtensionContext): void {
 	registrarProjetoAtual();
 
-	const botao = vscode.window.createStatusBarItem('projetos.botao', vscode.StatusBarAlignment.Right, -10000); // prioridade mínima = ponta direita (pedido do Marcos)
+	const botao = vscode.window.createStatusBarItem('projetos.botao', vscode.StatusBarAlignment.Right, 1); // prioridade baixa à direita; -10000 não funcionou no Antigravity
 	botao.name = 'Projetos';
 	botao.text = '$(folder-library) Projetos';
 	botao.tooltip = 'Projetos recentes (Ctrl+Alt+P)';
