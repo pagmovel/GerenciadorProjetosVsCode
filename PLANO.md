@@ -53,26 +53,26 @@ tests/armazenamento.test.ts
 |---|---|
 | 2.1 `armazenamento.ts`: ler (arquivo ausente ou corrompido vira lista vazia e o corrompido é preservado como `.bak`), inserir/atualizar, remover, os 10 recentes, gravação atômica | testada |
 | 2.2 `tests/armazenamento.test.ts` com `node --test`: inserir, repetir, ordenar, remover, arquivo corrompido | testada (7 testes passando) |
-| 2.3 Na ativação, registrar `workspace.workspaceFile` ou a primeira de `workspace.workspaceFolders`. Janela vazia não registra nada | concluída (teste real no editor fica para a 5.2) |
+| 2.3 Na ativação, registrar `workspace.workspaceFile` ou a primeira de `workspace.workspaceFolders`. Janela vazia não registra nada | validada (projeto atual apareceu na lista, 2026-12-12) |
 
 ## Fase 3 — Lista rápida
 
 | Tarefa | Estado |
 |---|---|
-| 3.1 Botão "$(folder-library) Projetos" na barra de status e atalho `Ctrl+Alt+P` (`Cmd+Alt+P` no Mac) | concluída (falta testar no editor) |
-| 3.2 QuickPick com os 10 recentes (detalhe mostra o caminho ou o host remoto), separador e "Gerenciar projetos…" | concluída (falta testar no editor) |
-| 3.3 Dois botões por item (`buttons`): `$(arrow-swap)` "Abrir nesta janela" e `$(empty-window)` "Abrir em nova janela", tratados em `onDidTriggerItemButton`. Enter/clique no nome → nova janela. Os botões não aparecem no separador nem em "Gerenciar projetos…" | concluída (falta testar no editor) |
-| 3.4 Ctrl+Enter: `setContext('projetos.listaAberta', true)` enquanto aberta; atalho `ctrl+enter` com `when: projetos.listaAberta` abre `activeItems[0]` na mesma janela. `[A VERIFICAR]` se o atalho da extensão vence o Ctrl+Enter nativo do QuickPick | concluída (falta testar no editor) |
+| 3.1 Botão "$(folder-library) Projetos" na barra de status (na ponta direita, pedido do Marcos em 2026-12-12) e atalho `Ctrl+Alt+P` (`Cmd+Alt+P` no Mac) | validada (Marcos testou no Antigravity, 2026-12-12) |
+| 3.2 QuickPick com os 10 recentes (detalhe mostra o caminho ou o host remoto), separador e "Gerenciar projetos…" | validada (Marcos testou no Antigravity, 2026-12-12) |
+| 3.3 Dois botões por item (`buttons`): `$(arrow-swap)` "Abrir nesta janela" e `$(empty-window)` "Abrir em nova janela", tratados em `onDidTriggerItemButton`. Enter/clique no nome → nova janela. Os botões não aparecem no separador nem em "Gerenciar projetos…" | validada (Marcos testou no Antigravity, 2026-12-12) |
+| 3.4 Ctrl+Enter: `setContext('projetos.listaAberta', true)` enquanto aberta; atalho `ctrl+enter` com `when: projetos.listaAberta` abre `activeItems[0]` na mesma janela. `[A VERIFICAR]` se o atalho da extensão vence o Ctrl+Enter nativo do QuickPick | validada (Marcos testou no Antigravity, 2026-12-12) |
 
 ## Fase 4 — Gerenciador
 
 | Tarefa | Estado |
 |---|---|
-| 4.1 WebviewPanel com CSP restrita, usando as cores do tema (`var(--vscode-*)`) | pendente |
-| 4.2 Tabela: nome, caminho/host, último acesso; campo de busca; botão remover | pendente |
-| 4.3 Clique → nova janela; Ctrl/Cmd+clique → mesma janela (por `postMessage`) | pendente |
-| 4.4 Atualizar a tabela quando o arquivo muda (outra janela abriu um projeto) | pendente |
-| 4.5 Projeto local cuja pasta sumiu aparece marcado como "não encontrado" (remoto não é verificado) | pendente |
+| 4.1 WebviewPanel com CSP restrita, usando as cores do tema (`var(--vscode-*)`) | concluída (falta testar no editor) |
+| 4.2 Tabela: nome, caminho/host, último acesso; campo de busca; botão remover | concluída (falta testar no editor) |
+| 4.3 Clique → nova janela; Ctrl/Cmd+clique → mesma janela (por `postMessage`) | concluída (falta testar no editor) |
+| 4.4 Atualizar a tabela quando o arquivo muda (outra janela abriu um projeto) | concluída (falta testar no editor) |
+| 4.5 Projeto local cuja pasta sumiu aparece marcado como "não encontrado" (remoto não é verificado) | concluída (falta testar no editor) |
 
 ## Fase 5 — Empacotar e validar nos dois programas
 

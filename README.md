@@ -46,9 +46,9 @@ npm run empacotar    # gera projetos-recentes-<versão>.vsix
 
    Se aparecer `Failed Installing Extensions` com `code: 'Extract'`, o `.vsix` não existe no caminho dado: rode o passo 1 ou corrija o caminho.
 
-3. Recarregar as janelas já abertas: `Ctrl+Shift+P` › **"Developer: Reload Window"**. O botão **"Projetos"** aparece na barra de status, à esquerda.
+3. Recarregar as janelas já abertas: `Ctrl+Shift+P` › **"Developer: Reload Window"**. O botão **"Projetos"** aparece na barra de status, na ponta direita.
 
-Para atualizar, gere o pacote de novo e repita o passo 2 (instalar por cima substitui a versão anterior).
+Para atualizar, gere o pacote de novo e repita o passo 2. Na linha de comando, se a versão não mudou, acrescente `--force` para reinstalar.
 
 Para desinstalar:
 

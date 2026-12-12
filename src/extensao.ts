@@ -1,12 +1,13 @@
 import * as vscode from 'vscode';
 import { caminhoPadrao, criarProjeto, registrar } from './armazenamento';
 import { abrirLista, abrirSelecionadoNestaJanela } from './listaRapida';
+import { abrirGerenciador } from './gerenciador';
 
 // activate/deactivate são nomes exigidos pela API de extensões.
 export function activate(contexto: vscode.ExtensionContext): void {
 	registrarProjetoAtual();
 
-	const botao = vscode.window.createStatusBarItem('projetos.botao', vscode.StatusBarAlignment.Left, 100);
+	const botao = vscode.window.createStatusBarItem('projetos.botao', vscode.StatusBarAlignment.Right, -10000); // prioridade mínima = ponta direita (pedido do Marcos)
 	botao.name = 'Projetos';
 	botao.text = '$(folder-library) Projetos';
 	botao.tooltip = 'Projetos recentes (Ctrl+Alt+P)';
@@ -17,9 +18,7 @@ export function activate(contexto: vscode.ExtensionContext): void {
 		botao,
 		vscode.commands.registerCommand('projetos.abrirLista', abrirLista),
 		vscode.commands.registerCommand('projetos.abrirNestaJanela', abrirSelecionadoNestaJanela),
-		// Provisório: a fase 4 troca isto pelo gerenciador.
-		vscode.commands.registerCommand('projetos.gerenciar', () =>
-			vscode.window.showInformationMessage('Projetos: o gerenciador chega na fase 4.')),
+		vscode.commands.registerCommand('projetos.gerenciar', () => abrirGerenciador(contexto.extensionUri)),
 	);
 }
 

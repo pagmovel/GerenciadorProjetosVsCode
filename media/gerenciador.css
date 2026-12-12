@@ -1,0 +1,61 @@
+body {
+	color: var(--vscode-foreground);
+	font-family: var(--vscode-font-family);
+	font-size: var(--vscode-font-size);
+	padding: 0 20px 20px;
+}
+
+h1 { font-size: 1.4em; font-weight: 600; }
+
+#busca {
+	width: 100%;
+	max-width: 480px;
+	box-sizing: border-box;
+	padding: 4px 8px;
+	color: var(--vscode-input-foreground);
+	background: var(--vscode-input-background);
+	border: 1px solid var(--vscode-input-border, transparent);
+}
+#busca:focus { outline: 1px solid var(--vscode-focusBorder); }
+
+.dica { color: var(--vscode-descriptionForeground); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th {
+	text-align: left;
+	font-weight: 600;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-widget-border));
+}
+td { padding: 4px 8px; vertical-align: middle; }
+tr:hover td { background: var(--vscode-list-hoverBackground); }
+
+button {
+	font: inherit;
+	cursor: pointer;
+	border: none;
+	background: none;
+	color: inherit;
+}
+button:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+
+.nome { color: var(--vscode-textLink-foreground); padding: 2px 0; text-align: left; }
+.nome:hover { text-decoration: underline; }
+
+.caminho { color: var(--vscode-descriptionForeground); word-break: break-all; }
+
+.etiqueta {
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 8px;
+	font-size: 0.85em;
+	color: var(--vscode-badge-foreground);
+	background: var(--vscode-badge-background);
+}
+
+.faltando .nome { color: var(--vscode-disabledForeground); text-decoration: line-through; }
+
+.remover { color: var(--vscode-errorForeground); opacity: 0.8; }
+.remover:hover { opacity: 1; text-decoration: underline; }
+
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
