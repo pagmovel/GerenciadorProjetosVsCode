@@ -22,7 +22,7 @@
   "scripts": {
     "compilar": "tsc -p .",
     "observar": "tsc -p . --watch",
-    "testar": "tsc -p . && node --test out/tests/",
+    "testar": "tsc -p . && node --test \"out/tests/**/*.test.js\"",
     "empacotar": "tsc -p . && vsce package --skip-license"
   },
   "devDependencies": {

@@ -51,9 +51,9 @@ tests/armazenamento.test.ts
 
 | Tarefa | Estado |
 |---|---|
-| 2.1 `armazenamento.ts`: ler (arquivo ausente ou corrompido vira lista vazia e o corrompido é preservado como `.bak`), inserir/atualizar, remover, os 10 recentes, gravação atômica | pendente |
-| 2.2 `tests/armazenamento.test.ts` com `node --test`: inserir, repetir, ordenar, remover, arquivo corrompido | pendente |
-| 2.3 Na ativação, registrar `workspace.workspaceFile` ou a primeira de `workspace.workspaceFolders`. Janela vazia não registra nada | pendente |
+| 2.1 `armazenamento.ts`: ler (arquivo ausente ou corrompido vira lista vazia e o corrompido é preservado como `.bak`), inserir/atualizar, remover, os 10 recentes, gravação atômica | testada |
+| 2.2 `tests/armazenamento.test.ts` com `node --test`: inserir, repetir, ordenar, remover, arquivo corrompido | testada (7 testes passando) |
+| 2.3 Na ativação, registrar `workspace.workspaceFile` ou a primeira de `workspace.workspaceFolders`. Janela vazia não registra nada | concluída (teste real no editor fica para a 5.2) |
 
 ## Fase 3 — Lista rápida
 
