@@ -20,7 +20,41 @@ npm run testar       # testes em tests/ com node --test
 npm run empacotar    # gera projetos-recentes-<versão>.vsix
 ```
 
-Instalar o `.vsix`: paleta de comandos › "Extensions: Install from VSIX..." (vale nos dois programas).
+## Instalação
+
+1. Gerar o pacote (cria `projetos-recentes-<versão>.vsix` na raiz do projeto):
+
+   ```bash
+   npm install
+   npm run empacotar
+   ```
+
+2. Instalar, de um destes jeitos:
+
+   **Pela interface** (VS Code ou Antigravity): `Ctrl+Shift+P` › **"Extensions: Install from VSIX..."** › escolher o `.vsix`. Ou, na aba Extensões, menu `…` › **"Install from VSIX..."**.
+
+   **Pela linha de comando:**
+
+   ```bash
+   # Antigravity (snap)
+   antigravity-ide-snap.antigravity-ide --install-extension projetos-recentes-0.0.1.vsix
+
+   # VS Code
+   code --install-extension projetos-recentes-0.0.1.vsix
+   ```
+
+3. Recarregar as janelas já abertas: `Ctrl+Shift+P` › **"Developer: Reload Window"**. O botão **"Projetos"** aparece na barra de status, à esquerda.
+
+Para atualizar, gere o pacote de novo e repita o passo 2 (instalar por cima substitui a versão anterior).
+
+Para desinstalar:
+
+```bash
+antigravity-ide-snap.antigravity-ide --uninstall-extension marcos-ronaldo.projetos-recentes
+code --uninstall-extension marcos-ronaldo.projetos-recentes
+```
+
+A lista de projetos (`~/.config/projetos-vscode/projetos.json`) não é apagada na desinstalação.
 
 ## Inventário de ferramentas usadas no desenvolvimento
 
