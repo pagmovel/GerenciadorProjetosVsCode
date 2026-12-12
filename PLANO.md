@@ -68,11 +68,11 @@ tests/armazenamento.test.ts
 
 | Tarefa | Estado |
 |---|---|
-| 4.1 WebviewPanel com CSP restrita, usando as cores do tema (`var(--vscode-*)`) | concluída (falta testar no editor) |
-| 4.2 Tabela: nome, caminho/host, último acesso; campo de busca; botão remover | concluída (falta testar no editor) |
-| 4.3 Clique → nova janela; Ctrl/Cmd+clique → mesma janela (por `postMessage`) | concluída (falta testar no editor) |
-| 4.4 Atualizar a tabela quando o arquivo muda (outra janela abriu um projeto) | concluída (falta testar no editor) |
-| 4.5 Projeto local cuja pasta sumiu aparece marcado como "não encontrado" (remoto não é verificado) | concluída (falta testar no editor) |
+| 4.1 WebviewPanel com CSP restrita, usando as cores do tema (`var(--vscode-*)`) | validada (Marcos testou no Antigravity, 2026-12-13) |
+| 4.2 Tabela: nome, caminho/host, último acesso; campo de busca; botão remover | validada (Marcos testou no Antigravity, 2026-12-13) |
+| 4.3 Clique → nova janela; Ctrl/Cmd+clique → mesma janela (por `postMessage`) | validada (Marcos testou no Antigravity, 2026-12-13) |
+| 4.4 Atualizar a tabela quando o arquivo muda (outra janela abriu um projeto) | validada (Marcos testou no Antigravity, 2026-12-13) |
+| 4.5 Projeto local cuja pasta sumiu aparece marcado como "não encontrado" (remoto não é verificado) | validada (Marcos testou no Antigravity, 2026-12-13) |
 
 ## Fase 5 — Empacotar e validar nos dois programas
 

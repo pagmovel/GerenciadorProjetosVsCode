@@ -1,3 +1,5 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { caminhoPadrao, criarProjeto, registrar } from './armazenamento';
 import { abrirLista, abrirSelecionadoNestaJanela } from './listaRapida';
@@ -26,15 +28,45 @@ export function deactivate(): void {}
 
 function registrarProjetoAtual(): void {
 	const arquivoWorkspace = vscode.workspace.workspaceFile;
-	// Workspace sem título (scheme 'untitled') não tem arquivo para reabrir: cai para a primeira pasta.
-	const projeto = arquivoWorkspace && arquivoWorkspace.scheme !== 'untitled'
-		? criarProjeto(arquivoWorkspace.toString(), 'workspace')
-		: vscode.workspace.workspaceFolders?.[0]
-			? criarProjeto(vscode.workspace.workspaceFolders[0].uri.toString(), 'pasta')
-			: undefined;
-	if (!projeto) {
-		return; // janela vazia
+	// Se já há um workspace aberto (e não é untitled), registra ele diretamente.
+	if (arquivoWorkspace && arquivoWorkspace.scheme !== 'untitled') {
+		registrarComSeguranca(criarProjeto(arquivoWorkspace.toString(), 'workspace'));
+		return;
 	}
+
+	const pasta = vscode.workspace.workspaceFolders?.[0];
+	if (!pasta || pasta.uri.scheme !== 'file') {
+		return; // janela vazia ou remota: não cria workspace automaticamente
+	}
+
+	// Cria .code-workspace só se não existir nenhum na raiz da pasta.
+	const caminhoPasta = pasta.uri.fsPath;
+	let workspaceExistente: string | undefined;
+	try {
+		workspaceExistente = fs.readdirSync(caminhoPasta)
+			.find(nome => nome.endsWith('.code-workspace'));
+	} catch {
+		// Se não der para ler a pasta, segue como pasta simples.
+	}
+
+	if (workspaceExistente) {
+		const uri = vscode.Uri.file(path.join(caminhoPasta, workspaceExistente));
+		registrarComSeguranca(criarProjeto(uri.toString(), 'workspace'));
+	} else {
+		const nomeWorkspace = `${path.basename(caminhoPasta)}.code-workspace`;
+		const caminhoWorkspace = path.join(caminhoPasta, nomeWorkspace);
+		try {
+			fs.writeFileSync(caminhoWorkspace, JSON.stringify({ folders: [{ path: '.' }] }, null, '\t'));
+			registrarComSeguranca(criarProjeto(vscode.Uri.file(caminhoWorkspace).toString(), 'workspace'));
+		} catch (erro) {
+			// Falha ao criar workspace: registra como pasta para não perder o projeto.
+			registrarComSeguranca(criarProjeto(pasta.uri.toString(), 'pasta'));
+			vscode.window.showWarningMessage(`Projetos: não foi possível criar ${nomeWorkspace} (${(erro as Error).message}). Registrado como pasta.`);
+		}
+	}
+}
+
+function registrarComSeguranca(projeto: ReturnType<typeof criarProjeto>): void {
 	try {
 		registrar(caminhoPadrao(), projeto);
 	} catch (erro) {
